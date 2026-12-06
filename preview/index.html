@@ -2,134 +2,190 @@
 <html lang="zh-Hans">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>tt酒馆儿 iOS 浅色 · 色板</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>tt酒馆儿 iOS 浅色 v2</title>
     <link rel="stylesheet" href="../style.css">
     <style>
         html, body {
             margin: 0;
-            min-height: 100%;
+            height: 100%;
+            box-sizing: border-box;
         }
-        body {
-            padding: 24px 16px 32px;
+        *, *::before, *::after { box-sizing: border-box; }
+        body.bubblechat #chat .mes .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #d8d8de;
+            flex: none;
         }
-        h1 {
-            margin: 0 0 8px;
-            font-size: 22px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
+        /* Positioning stand-in for SillyTavern mobile drawer panels.
+           Color, type, hairline, and row height come from style.css. */
+        #top-settings-holder .drawer-content { display: none; }
+        #top-settings-holder .drawer-content.openDrawer {
+            display: block;
+            position: fixed;
+            z-index: 3800;
+            left: 0;
+            right: 0;
+            top: var(--topBarBlockSize, 44px);
+            bottom: 0;
+            overflow: auto;
+            padding: 12px 0 24px;
         }
-        p.note {
-            margin: 0 0 20px;
-            color: var(--tt-ios-text-secondary);
-            font-size: 13px;
+        #tt-ios-preview-keyboard {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: var(--tt-ios-keyboard-overlap, 0px);
+            z-index: 5000;
+            background: #d1d1d6;
+            padding: 8px 6px 10px;
         }
-        .swatches {
+        html[data-tt-ios-preview-keyboard] #tt-ios-preview-keyboard { display: block; }
+        .tt-ios-keys {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-            margin-bottom: 20px;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
         }
-        .swatch {
-            border: 1px solid var(--tt-ios-hairline);
-            border-radius: 12px;
-            overflow: hidden;
-            background: var(--tt-ios-bg-card);
-        }
-        .swatch i {
+        .tt-ios-keys i {
             display: block;
-            height: 48px;
-        }
-        .swatch span {
-            display: block;
-            padding: 8px 10px 10px;
-            font-size: 12px;
-            line-height: 1.35;
-        }
-        #chat {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding: 8px 0 16px;
-        }
-        #send_form {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            border: 1px solid var(--tt-ios-hairline);
-            border-radius: 22px;
-            padding: 2px;
-        }
-        #send_textarea {
-            flex: 1;
-            min-height: 44px;
-            border: 0;
-            resize: none;
+            height: 42px;
+            border-radius: 6px;
+            background: #fff;
+            box-shadow: none;
         }
         #probe {
-            margin-top: 24px;
-            white-space: pre-wrap;
-            word-break: break-all;
-            font-family: ui-monospace, monospace;
-            font-size: 12px;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
         }
     </style>
+    <script>
+        (function () {
+            var state = new URLSearchParams(location.search).get('state');
+            if (state === 'keyboard') {
+                document.documentElement.setAttribute('data-tt-ios-preview-keyboard', '336');
+            }
+        })();
+    </script>
 </head>
-<body>
-    <h1>tt酒馆儿 iOS 浅色</h1>
-    <p class="note">色板预览。安装进酒馆后由主题 JSON 与扩展接管，这一页不是客户端。</p>
-    <div class="swatches">
-        <div class="swatch"><i style="background: var(--tt-ios-bg-page)"></i><span>--tt-ios-bg-page<br>#FAFAFA</span></div>
-        <div class="swatch"><i style="background: var(--tt-ios-bg-card)"></i><span>--tt-ios-bg-card<br>#FFFFFF</span></div>
-        <div class="swatch"><i style="background: var(--tt-ios-bubble-bot)"></i><span>--tt-ios-bubble-bot<br>#E9EAEC</span></div>
-        <div class="swatch"><i style="background: var(--tt-ios-bubble-user)"></i><span>--tt-ios-bubble-user<br>#CBE5FE</span></div>
-        <div class="swatch"><i style="background: var(--tt-ios-action-grad)"></i><span>--tt-ios-action-grad<br>#0B62D6 → #3B56E3</span></div>
-        <div class="swatch"><i style="background: var(--tt-ios-status-ok-bg); color: var(--tt-ios-status-ok); display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 600;">进行中</i><span>--tt-ios-status-ok<br>#1A9141 / #CAEAD5</span></div>
-    </div>
+<body class="bubblechat no-blur noShadows">
+    <div id="top-bar"></div>
     <div id="top-settings-holder">
-        <div class="drawer">
-            <div class="drawer-toggle"><div class="drawer-icon">≡</div></div>
+        <div id="ai-config-button" class="drawer">
+            <div class="drawer-toggle"><div class="drawer-icon" title="AI Response Configuration"></div></div>
+            <div class="drawer-content closedDrawer"></div>
         </div>
-    </div>
-    <div id="chat">
-        <div class="mes" is_user="false">
-            <div class="mes_block">
-                <div class="ch_name"><span class="name_text">角色</span></div>
-                <div class="mes_text">助手气泡，近黑字，底 #E9EAEC。</div>
+        <div id="sys-settings-button" class="drawer">
+            <div class="drawer-toggle"><div class="drawer-icon" title="API Connections"></div></div>
+            <div class="drawer-content closedDrawer"></div>
+        </div>
+        <div id="advanced-formatting-button" class="drawer">
+            <div class="drawer-toggle"><div class="drawer-icon" title="AI Response Formatting"></div></div>
+            <div class="drawer-content closedDrawer"></div>
+        </div>
+        <div id="WI-SP-button" class="drawer">
+            <div class="drawer-toggle"><div class="drawer-icon" title="World Info"></div></div>
+            <div class="drawer-content closedDrawer"></div>
+        </div>
+        <div id="user-settings-button" class="drawer">
+            <div class="drawer-toggle"><div class="drawer-icon" title="User Settings"></div></div>
+            <div class="drawer-content closedDrawer">
+                <div class="inline-drawer">
+                    <div class="inline-drawer-toggle inline-drawer-header"><span>UI Theme</span></div>
+                    <label class="checkbox_label"><input type="checkbox" checked> No Text Shadows</label>
+                    <label class="checkbox_label"><input type="checkbox" checked> Fast UI</label>
+                    <p class="tt-ios-secondary">分组列表、发丝分割、次要说明。</p>
+                    <span class="tt-ios-status">已连接</span>
+                </div>
+                <div class="inline-drawer">
+                    <div class="inline-drawer-toggle inline-drawer-header"><span>Chat</span></div>
+                    <div class="range-block"><span>Chat Width</span></div>
+                </div>
             </div>
         </div>
-        <div class="mes" is_user="true">
-            <div class="mes_block">
-                <div class="ch_name"><span class="name_text">你</span></div>
-                <div class="mes_text">用户气泡，近黑字，底 #CBE5FE。</div>
+        <div id="backgrounds-button" class="drawer">
+            <div class="drawer-toggle" title="Change Background Image"><div class="drawer-icon"></div></div>
+            <div class="drawer-content closedDrawer"></div>
+        </div>
+        <div id="extensions-settings-button" class="drawer">
+            <div class="drawer-toggle"><div class="drawer-icon" title="Extensions"></div></div>
+            <div class="drawer-content closedDrawer"></div>
+        </div>
+        <div id="persona-management-button" class="drawer">
+            <div class="drawer-toggle"><div class="drawer-icon" title="Persona Management"></div></div>
+            <div class="drawer-content closedDrawer"></div>
+        </div>
+        <div id="rightNavHolder" class="drawer">
+            <div class="drawer-toggle"><div class="drawer-icon" title="Character Management"></div></div>
+            <div class="drawer-content closedDrawer"></div>
+        </div>
+    </div>
+    <div id="sheld">
+        <div id="chat">
+            <div class="welcomePanel">
+                <div class="welcomeHeader">
+                    <div class="welcomeHeaderTitle">
+                        <img class="welcomeHeaderLogo" alt="SillyTavern" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                        <h3 class="welcomeHeaderVersionDisplay">SillyTavern</h3>
+                    </div>
+                </div>
+                <p class="tt-ios-secondary">颜色、字体和间距与聊天页相同。</p>
+            </div>
+            <div class="mes" is_user="false">
+                <div class="mesAvatarWrapper"><div class="avatar"></div></div>
+                <div class="mes_block">
+                    <div class="ch_name"><span class="name_text">助手</span><small class="timestamp">12:04</small></div>
+                    <div class="mes_text">
+                        <p>今天从这一条接着说。正文用系统字体。</p>
+                        <blockquote>引用卡，白底发丝边。</blockquote>
+                    </div>
+                </div>
+            </div>
+            <div class="mes" is_user="true">
+                <div class="mesAvatarWrapper"><div class="avatar"></div></div>
+                <div class="mes_block">
+                    <div class="ch_name"><span class="name_text">你</span><small class="timestamp">12:05</small></div>
+                    <div class="mes_text"><p>用户气泡是浅蓝，字仍是近黑。</p></div>
+                </div>
+            </div>
+        </div>
+        <div id="form_sheld">
+            <div id="send_form">
+                <div id="nonQRFormItems">
+                    <div id="leftSendForm"><div id="options_button">+</div></div>
+                    <textarea id="send_textarea" placeholder="输入消息"></textarea>
+                    <div id="rightSendForm"><div id="send_but" title="Send a message">↑</div></div>
+                </div>
             </div>
         </div>
     </div>
-    <form id="send_form">
-        <div id="leftSendForm"><div id="attach">+</div></div>
-        <textarea id="send_textarea" placeholder="Message"></textarea>
-        <div id="rightSendForm"><div id="send_but">↑</div></div>
-    </form>
+    <button id="third_party_extension_button" data-tt-ios-policy-hidden="1" type="button">Install extension</button>
+    <div id="tt-ios-preview-keyboard" aria-hidden="true">
+        <div class="tt-ios-keys">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+    </div>
     <pre id="probe"></pre>
     <script>
-        var send = document.getElementById('send_textarea');
-        var hit = document.querySelector('#leftSendForm > div');
-        var user = document.querySelector('#chat .mes[is_user="true"]');
-        var bot = document.querySelector('#chat .mes[is_user="false"]');
-        var sendStyle = getComputedStyle(send);
-        var hitRect = hit.getBoundingClientRect();
-        var probe = {
-            sendFont: parseFloat(sendStyle.fontSize),
-            hitW: hitRect.width,
-            hitH: hitRect.height,
-            userBg: getComputedStyle(user).backgroundColor,
-            botBg: getComputedStyle(bot).backgroundColor,
-            userColor: getComputedStyle(user).color,
-            pageBg: getComputedStyle(document.body).backgroundColor,
-            fontFamily: getComputedStyle(document.body).fontFamily,
-            chatBlur: getComputedStyle(document.getElementById('chat')).backdropFilter || '',
-        };
-        document.getElementById('probe').textContent = JSON.stringify(probe);
+        document.addEventListener('click', function (event) {
+            var node = event.target;
+            if (!node || typeof node.closest !== 'function') return;
+            var toggle = node.closest('.drawer-toggle');
+            if (!toggle) return;
+            var drawer = toggle.closest('.drawer');
+            if (drawer && drawer.id) {
+                document.documentElement.setAttribute('data-tt-ios-activated', drawer.id);
+            }
+        }, true);
     </script>
+    <script type="module" src="boot.js"></script>
 </body>
 </html>

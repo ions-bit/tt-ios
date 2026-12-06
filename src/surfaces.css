@@ -1,6 +1,5 @@
-/* Surfaces for the light chat canvas.
-   Bubble fill, hairline, and type. Capsule composer, centered character rail,
-   round menu, and welcome branding stay in later passes.
+/* Shared light surfaces: canvas, type, bubbles, welcome, artifact cards.
+   Phone structure (menu, drawer, capsule) lives in chrome.css.
 */
 
 html,
@@ -9,7 +8,9 @@ body {
     background-color: var(--tt-ios-bg-page);
     color: var(--tt-ios-text);
     font-family: var(--tt-ios-font-family);
+    font-size: var(--mainFontSize);
     font-weight: 400;
+    line-height: calc(var(--fontScale, 1) * var(--tt-ios-line-body));
 }
 
 button,
@@ -20,86 +21,184 @@ select {
     color: var(--tt-ios-text);
 }
 
+body,
+#chat,
 #top-bar,
 #send_form,
-#chat {
-    background-color: var(--tt-ios-bg-page);
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-}
-
-.drawer-content,
-#character_popup {
-    background-color: var(--tt-ios-bg-card);
-    border-color: var(--tt-ios-hairline);
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-}
-
-body:not(.documentstyle) #chat .mes {
-    background-color: var(--tt-ios-bubble-bot);
-    color: var(--tt-ios-text);
-    border-radius: var(--tt-ios-radius-bubble);
-    border: 1px solid var(--tt-ios-hairline);
-    box-shadow: none;
+.mes,
+.welcomePanel,
+.drawer-content {
     text-shadow: none;
 }
 
-body:not(.documentstyle) #chat .mes[is_user="true"] {
+#bg1,
+#top-bar,
+#sheld,
+#chat,
+#send_form,
+.drawer-content,
+.welcomePanel,
+body.bubblechat #chat > .mes {
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+#bg1,
+#chat,
+#top-bar,
+#sheld {
+    background-color: var(--tt-ios-bg-page);
+    color: var(--tt-ios-text);
+}
+
+body.bubblechat #chat {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 16px 12px;
+    box-sizing: border-box;
+}
+
+body.bubblechat #chat > .mes {
+    display: flex;
+    align-items: flex-start;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    background-color: var(--tt-ios-bubble-bot);
+    color: var(--tt-ios-text);
+    border: 0;
+    border-radius: var(--tt-ios-radius-bubble);
+    box-sizing: border-box;
+}
+
+body.bubblechat #chat > .mes::before,
+body.bubblechat #chat > .mes::after {
+    content: none;
+    display: none;
+}
+
+body.bubblechat #chat > .mes[is_user="true"] {
     background-color: var(--tt-ios-bubble-user);
     color: var(--tt-ios-text);
 }
 
-body:not(.documentstyle) #chat .mes[is_system="true"],
-body:not(.documentstyle) #chat .mes.smallSysMes {
+body.bubblechat #chat > .mes[is_system="true"],
+body.bubblechat #chat > .mes.smallSysMes {
     background-color: var(--tt-ios-bg-card);
     color: var(--tt-ios-text);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: var(--tt-ios-radius-card);
 }
 
-#chat .mes .mes_text {
+#chat .mes .mes_text,
+#chat .mes .mes_reasoning {
     color: var(--tt-ios-text);
+    font-family: var(--tt-ios-font-family);
+    font-size: var(--mainFontSize);
     font-weight: 400;
+    line-height: calc(var(--fontScale, 1) * var(--tt-ios-line-body));
 }
 
-#chat .name_text {
+#chat .name_text,
+.welcomePanel .welcomeHeaderVersionDisplay,
+.welcomePanel .recentChatsTitle,
+.welcomePanel h3 {
     font-family: var(--tt-ios-font-family);
-    font-weight: 600;
     font-size: calc(var(--fontScale, 1) * var(--tt-ios-font-title));
+    font-weight: 600;
+    line-height: calc(var(--fontScale, 1) * var(--tt-ios-line-body));
+    color: var(--tt-ios-text);
+}
+
+#chat .timestamp,
+#chat .mes_timer,
+.tt-ios-secondary,
+.welcomePanel .chatMessage,
+.drawer-content .toggle-description,
+.drawer-content small {
+    font-family: var(--tt-ios-font-family);
+    font-size: calc(var(--fontScale, 1) * var(--tt-ios-font-secondary));
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--tt-ios-text-secondary);
 }
 
 #chat a,
-.drawer-content a {
+.drawer-content a,
+.welcomePanel a {
     color: var(--tt-ios-link);
 }
 
-#send_textarea {
-    font-family: var(--tt-ios-font-family);
-    font-size: max(var(--tt-ios-send-font-min), var(--mainFontSize));
+#chat .mes .avatar,
+#chat .mes .mesAvatarWrapper {
+    position: static;
+    transform: none;
+    float: none;
+    align-self: flex-start;
+}
+
+.welcomePanel {
+    background-color: var(--tt-ios-bg-card);
     color: var(--tt-ios-text);
-    background-color: transparent;
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: var(--tt-ios-radius-card);
+    box-shadow: none;
+    font-family: var(--tt-ios-font-family);
+    margin: 0;
 }
 
-.drawer-content,
-#send_form,
-#top-bar .drawer-icon {
-    transition-duration: var(--tt-ios-duration);
-    transition-timing-function: var(--tt-ios-ease);
+.welcomePanel .welcomeHeaderLogo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .drawer-content,
-    #send_form,
-    #top-bar .drawer-icon {
-        transition: none;
-        animation: none;
-    }
+#chat .mes_text pre,
+#chat .mes_text blockquote,
+#chat .mes_text table,
+#chat .mes_file_wrapper,
+#chat .mes_media_wrapper,
+#file_form .file_attached,
+#dialogue_del_mes {
+    background-color: var(--tt-ios-bg-card);
+    color: var(--tt-ios-text);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: var(--tt-ios-radius-card);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    max-width: 100%;
 }
 
-body.reduced-motion .drawer-content,
-body.reduced-motion #send_form,
-body.reduced-motion #top-bar .drawer-icon {
-    transition: none;
-    animation: none;
+#chat .mes_text blockquote {
+    margin: 8px 0 0;
+    padding: 8px 12px;
+}
+
+.drawer-content {
+    background-color: var(--tt-ios-bg-page);
+    color: var(--tt-ios-text);
+    border-color: var(--tt-ios-hairline);
+    font-family: var(--tt-ios-font-family);
+}
+
+.tt-ios-status,
+#API-status-top.fa-plug {
+    color: var(--tt-ios-status-ok);
+}
+
+.tt-ios-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: var(--tt-ios-status-ok-bg);
+    font-size: calc(var(--fontScale, 1) * var(--tt-ios-font-secondary));
+    font-weight: 400;
+    line-height: 20px;
 }
