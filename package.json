@@ -1,12 +1,13 @@
 {
     "name": "tt-ios-light",
     "private": true,
-    "version": "0.1.0",
+    "version": "3.0.0",
     "type": "module",
     "license": "AGPL-3.0-only",
     "scripts": {
         "build": "node scripts/build.mjs",
         "check": "node scripts/check.mjs",
-        "preview": "node scripts/preview-check.mjs"
+        "preview": "node scripts/preview-check.mjs",
+        "ac14": "node scripts/ac14.mjs"
     }
 }

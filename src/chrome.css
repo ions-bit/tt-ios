@@ -1,52 +1,1002 @@
-/* P0 chrome floors. Loaded by the extension only.
-   Hit target: Apple HIG 44×44 CSS px.
-   #send_textarea stays at least 16px so iOS does not zoom on focus.
-   ios_policy projection nodes stay hidden. This file does not reveal them.
+/* SPDX-License-Identifier: AGPL-3.0-only
+   Phone chrome for Version v3. Loaded by the extension only.
+   Active while html.tt-ios-phone is set (portrait, width at most 430 CSS px).
 */
 
-:root {
-    --topBarBlockSize: max(var(--tt-ios-hit-min), calc(var(--topBarIconSize) + var(--topBarBlockPadding)));
-    --bottomFormBlockSize: max(var(--tt-ios-hit-min), calc(var(--bottomFormIconSize) + var(--bottomFormBlockPadding)));
+html.tt-ios-phone {
+    overflow-x: hidden;
+    background: var(--tt-ios-bg-page);
 }
 
-#top-bar,
-#top-settings-holder,
-#send_form {
-    min-height: var(--tt-ios-hit-min);
+html.tt-ios-phone body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--tt-ios-bg-page);
+    overflow-x: hidden;
 }
 
-#top-settings-holder .drawer-toggle,
-#top-settings-holder .drawer-icon,
-#leftSendForm > div,
-#rightSendForm > div,
-#send_but,
-#send_form .mes_stop,
-#options_button,
-#extensionsMenuButton,
-#chat .mes_button,
-#chat .extraMesButtons > div,
-#chat .swipe_left,
-#chat .swipe_right,
-#chat .swipes-counter {
+html.tt-ios-keyboard {
+    --tt-ios-tab-space: 0px;
+}
+
+/* Host icon row leaves the top bar. Drawer contents stay in the DOM. */
+html.tt-ios-phone #top-bar,
+html.tt-ios-phone #top-settings-holder,
+html.tt-ios-phone #rightNavHolder {
+    position: absolute;
+    width: 0;
+    height: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.tt-ios-phone #top-bar .drawer-toggle,
+html.tt-ios-phone #rightNavHolder > .drawer-toggle,
+html.tt-ios-phone #rightNavHolder > .drawer-icon,
+html.tt-ios-phone #rightNavHolder > .right_menu_button {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+html.tt-ios-phone #sheld,
+html.tt-ios-phone #form_sheld {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background: var(--tt-ios-bg-page);
+    box-shadow: none;
+}
+
+html.tt-ios-phone #chat {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: calc(var(--tt-ios-safe-top) + 116px);
+    padding-bottom: calc(var(--tt-ios-safe-bottom) + var(--tt-ios-tab-space) + 64px + var(--tt-ios-keyboard-overlap));
+    background: var(--tt-ios-bg-page);
+}
+
+html.tt-ios-phone body:not(.documentstyle) #chat .mes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    width: auto;
+    max-width: none;
+    margin: 0 16px 8px;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html.tt-ios-phone body:not(.documentstyle) #chat .mes[is_user="true"] {
+    align-items: flex-end;
+    background: transparent !important;
+}
+
+html.tt-ios-phone #chat .mes .avatar,
+html.tt-ios-phone #chat .mes .mesAvatarWrapper,
+html.tt-ios-phone #chat .mes .ch_name,
+html.tt-ios-phone #chat .mes .timestamp {
+    display: none !important;
+}
+
+html.tt-ios-phone #chat .mes .mes_block {
+    position: relative;
+    width: fit-content;
+    max-width: 78%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+html.tt-ios-phone #chat .mes[is_user="true"] .mes_block {
+    margin-left: auto;
+}
+
+html.tt-ios-phone body:not(.documentstyle) #chat .mes .mes_text {
+    display: block;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 8px 12px;
+    background: var(--tt-ios-bubble-bot) !important;
+    color: var(--tt-ios-text) !important;
+    border: 0 !important;
+    border-radius: var(--tt-ios-radius-bubble) !important;
+    box-shadow: none !important;
+    font-size: calc(var(--fontScale, 1) * var(--tt-ios-font-body));
+    font-weight: 400;
+    line-height: var(--tt-ios-line-body);
+}
+
+html.tt-ios-phone body:not(.documentstyle) #chat .mes[is_user="true"] .mes_text {
+    background: var(--tt-ios-bubble-user) !important;
+    color: var(--tt-ios-text) !important;
+}
+
+html.tt-ios-phone #chat .mes .mes_text p {
+    margin: 0;
+}
+
+html.tt-ios-phone #chat .tt-ios-time {
+    display: block;
+    align-self: stretch;
+    width: 100%;
+    margin: 2px 0 6px;
+    padding: 0;
+    color: var(--tt-ios-text-secondary);
+    font-size: var(--tt-ios-font-secondary);
+    font-weight: 400;
+    line-height: 20px;
+    text-align: center;
+    background: transparent;
+}
+
+html.tt-ios-phone #chat .tt-ios-sender {
+    display: block;
+    margin: 0 0 2px;
+    color: var(--tt-ios-text-secondary);
+    font-size: var(--tt-ios-font-secondary);
+    font-weight: 400;
+    line-height: 20px;
+}
+
+html.tt-ios-phone #chat .mes[is_system="true"] .mes_text,
+html.tt-ios-phone #chat .mes.smallSysMes .mes_text {
+    max-width: 100%;
+    background: transparent !important;
+    color: var(--tt-ios-text);
+    text-align: center;
+}
+
+html.tt-ios-phone #chat .mes .mes_buttons,
+html.tt-ios-phone #chat .mes .extraMesButtons {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    margin: 0;
+}
+
+html.tt-ios-phone #chat .mes .swipe_left,
+html.tt-ios-phone #chat .mes .swipe_right {
+    position: absolute;
+    top: 50%;
+    margin: 0;
+}
+
+html.tt-ios-phone #chat .mes .mes_text pre,
+html.tt-ios-phone #chat .mes .mes_text .mes_img_container,
+html.tt-ios-phone #chat .mes .mes_text .attachment_card,
+html.tt-ios-phone #chat .mes .mes_text .inline-card {
+    background: var(--tt-ios-bg-card);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: var(--tt-ios-radius-card);
+    box-shadow: none;
+}
+
+/* Identity bar */
+#tt-ios-top {
+    position: fixed;
+    top: var(--tt-ios-safe-top);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    height: 108px;
+    background: var(--tt-ios-bg-page);
+    pointer-events: none;
+}
+
+#tt-ios-menu,
+#tt-ios-more,
+#tt-ios-close,
+.tt-ios-close,
+#tt-ios-gear,
+#tt-ios-new-chat,
+#tt-ios-plus {
+    pointer-events: auto;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
     min-width: var(--tt-ios-hit-min);
     min-height: var(--tt-ios-hit-min);
-    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    color: var(--tt-ios-text);
+    background: var(--tt-ios-bg-card);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: 23px;
+    box-shadow: none;
 }
 
-#form_sheld.isExecutingCommandsFromChatInput #send_but,
-#form_sheld.isExecutingCommandsFromChatInput #mes_continue {
+#tt-ios-menu,
+#tt-ios-more {
+    position: absolute;
+    top: 8px;
+}
+
+#tt-ios-menu {
+    left: 16px;
+}
+
+#tt-ios-more {
+    right: 16px;
+}
+
+#tt-ios-menu svg {
+    width: 21px;
+    height: 12px;
+}
+
+#tt-ios-identity {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 68px;
+    height: 68px;
+    pointer-events: auto;
+    transform: translateX(-50%);
+}
+
+#tt-ios-avatar {
+    box-sizing: border-box;
+    width: 68px;
+    height: 68px;
+    overflow: hidden;
+    background: var(--tt-ios-bg-card);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: 34px;
+}
+
+#tt-ios-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#tt-ios-avatar .tt-ios-avatar-fallback {
+    display: none;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: var(--tt-ios-text);
+}
+
+#tt-ios-avatar.is-fallback .tt-ios-avatar-fallback {
+    display: grid;
+}
+
+#tt-ios-avatar.is-fallback img {
+    display: none;
+}
+
+#tt-ios-name {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    max-width: 168px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 3px 10px 4px;
+    overflow: hidden;
+    color: var(--tt-ios-text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: var(--tt-ios-bg-card);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: 999px;
+    transform: translateX(-50%);
+}
+
+#tt-ios-subtitle {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    margin: 0;
+    color: var(--tt-ios-text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+#tt-ios-subtitle:empty {
+    display: none;
+}
+
+/* Composer */
+html.tt-ios-phone #send_form {
+    position: fixed;
+    right: 16px;
+    bottom: calc(var(--tt-ios-safe-bottom) + var(--tt-ios-tab-space) + var(--tt-ios-keyboard-overlap));
+    left: 16px;
+    z-index: 30;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    min-height: 44px;
+    margin: 0;
+    padding: 2px 4px 2px 2px;
+    background: var(--tt-ios-bg-card);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+}
+
+html.tt-ios-phone #leftSendForm {
+    width: 0;
+    min-width: 0;
+    overflow: visible;
+}
+
+html.tt-ios-phone #rightSendForm {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+html.tt-ios-phone #send_textarea {
+    flex: 1 1 auto;
+    align-self: center;
+    min-width: 0;
+    min-height: 36px;
+    max-height: 120px;
+    margin: 0;
+    padding: 8px 4px;
+    font-size: max(var(--tt-ios-send-font-min), var(--mainFontSize)) !important;
+    line-height: 22px;
+    background: transparent;
+    border: 0;
+    outline: none;
+    resize: none;
+    box-shadow: none;
+}
+
+#tt-ios-plus {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--tt-ios-text);
+    background: transparent;
+    border: 0;
+}
+
+html.tt-ios-phone #send_but,
+html.tt-ios-phone .tt-ios-voice {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px 18px;
+    border: 0;
+    border-radius: 22px;
+}
+
+html.tt-ios-phone #send_but {
+    color: transparent;
+    font-size: 0 !important;
+    background-color: var(--tt-ios-link);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 19V6M6.5 11.5 12 6l5.5 5.5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html.tt-ios-phone #send_but::before,
+html.tt-ios-phone .tt-ios-voice::before {
+    content: none !important;
+}
+
+html.tt-ios-phone .tt-ios-voice {
+    color: transparent;
+    font-size: 0 !important;
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='3' width='6' height='11' rx='3' fill='none' stroke='%23111111' stroke-width='1.7'/%3E%3Cpath d='M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V21M9 21h6' fill='none' stroke='%23111111' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html.tt-ios-phone:not(.tt-ios-has-draft) #send_but {
+    position: absolute;
+    width: 1px;
+    height: 1px;
     min-width: 0;
     min-height: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
 }
 
-#send_textarea {
-    font-size: max(var(--tt-ios-send-font-min), var(--mainFontSize)) !important;
+html.tt-ios-phone.tt-ios-has-draft .tt-ios-voice {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+/* Icon bar. Both states keep dark strokes; the selected state is the gray pill. */
+#tt-ios-tabbar {
+    position: fixed;
+    right: 16px;
+    bottom: calc(var(--tt-ios-safe-bottom) + 8px);
+    left: 16px;
+    z-index: 30;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    margin: 0;
+    padding: 0 4px;
+    background: var(--tt-ios-bg-card);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.06);
+}
+
+html.tt-ios-keyboard #tt-ios-tabbar {
+    display: none;
+}
+
+.tt-ios-tab {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 4px 0;
+    color: var(--tt-ios-text);
+    background: transparent;
+    border: 0;
+}
+
+.tt-ios-tab-ico {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 32px;
+    color: var(--tt-ios-text);
+    border-radius: 16px;
+}
+
+.tt-ios-tab.is-selected .tt-ios-tab-ico {
+    background: var(--tt-ios-bg-selected);
+}
+
+.tt-ios-tab-ico svg,
+.tt-ios-row svg,
+#tt-ios-gear svg,
+#tt-ios-new-chat svg,
+#tt-ios-plus svg,
+#tt-ios-menu svg,
+#tt-ios-more svg,
+.tt-ios-close svg {
+    display: block;
+    stroke: currentColor;
+    fill: none;
+}
+
+.tt-ios-tab-label {
+    max-width: 100%;
+    margin-top: 1px;
+    overflow: hidden;
+    color: var(--tt-ios-text);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Drawer */
+#tt-ios-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, 0);
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+html.tt-ios-drawer-open #tt-ios-scrim {
+    background: rgba(0, 0, 0, 0.05);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#tt-ios-peek-ring {
+    position: fixed;
+    top: var(--tt-ios-peek-y);
+    right: var(--tt-ios-peek-right);
+    bottom: var(--tt-ios-peek-y);
+    left: calc(var(--tt-ios-drawer-width) + var(--tt-ios-drawer-gap));
+    z-index: 4;
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: 28px;
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.05);
+    opacity: 0;
+    pointer-events: none;
+}
+
+html.tt-ios-drawer-open #tt-ios-peek-ring {
+    opacity: 1;
+}
+
+#tt-ios-drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    width: var(--tt-ios-drawer-width);
+    max-width: 86vw;
+    padding-top: var(--tt-ios-safe-top);
+    background: var(--tt-ios-bg-page);
+    transform: translateX(-105%);
+    pointer-events: none;
+    transition: transform var(--tt-ios-duration-drawer) var(--tt-ios-ease-drawer);
+}
+
+html.tt-ios-drawer-open #tt-ios-drawer {
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+html.tt-ios-drawer-open {
+    background: rgba(232, 232, 234, 1);
+}
+
+html.tt-ios-drawer-open body {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100%;
+    transform-origin: 0 0;
+    transform: translateX(calc(var(--tt-ios-drawer-width) + var(--tt-ios-drawer-gap)));
+    clip-path: inset(var(--tt-ios-peek-y) calc(var(--tt-ios-drawer-width) + var(--tt-ios-drawer-gap) + var(--tt-ios-peek-right)) var(--tt-ios-peek-y) 0 round 28px);
+    transition: transform var(--tt-ios-duration-drawer) var(--tt-ios-ease-drawer);
+}
+
+#tt-ios-drawer-title {
+    margin: 8px 20px 12px;
+    color: var(--tt-ios-text);
+    font-size: var(--tt-ios-font-title);
+    font-weight: 700;
+    line-height: 41px;
+    letter-spacing: -0.4px;
+}
+
+#tt-ios-drawer-scroll {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding-bottom: 8px;
+}
+
+.tt-ios-group-label {
+    margin: 14px 20px 4px;
+    color: var(--tt-ios-text-secondary);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.tt-ios-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: calc(100% - 16px);
+    min-height: 44px;
+    margin: 1px 8px;
+    padding: 0 12px;
+    color: var(--tt-ios-text);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 22px;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+}
+
+.tt-ios-row svg {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+}
+
+.tt-ios-row.is-selected {
+    background: var(--tt-ios-bg-selected);
+}
+
+.tt-ios-row[hidden],
+.tt-ios-group-label[hidden] {
+    display: none;
+}
+
+#tt-ios-search-hits {
+    margin: 0 8px 8px;
+}
+
+#tt-ios-search-hits:empty {
+    display: none;
+}
+
+#tt-ios-drawer-footer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 16px calc(var(--tt-ios-safe-bottom) + 10px);
+}
+
+#tt-ios-gear,
+#tt-ios-new-chat {
+    position: static;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+}
+
+#tt-ios-new-chat[hidden] {
+    display: none;
+}
+
+#tt-ios-search {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 14px;
+    color: var(--tt-ios-text);
+    font-size: 17px;
+    background: var(--tt-ios-bg-form);
+    border: 0;
+    border-radius: 22px;
+    outline: none;
+}
+
+#tt-ios-search::placeholder {
+    color: var(--tt-ios-text-secondary);
+}
+
+#tt-ios-plus-menu,
+#tt-ios-more-menu {
+    position: fixed;
+    z-index: 80;
+    display: none;
+    min-width: 180px;
+    margin: 0;
+    padding: 6px;
+    background: var(--tt-ios-bg-card);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+}
+
+#tt-ios-plus-menu.is-open,
+#tt-ios-more-menu.is-open {
+    display: block;
+}
+
+#tt-ios-plus-menu {
+    bottom: calc(var(--tt-ios-safe-bottom) + var(--tt-ios-tab-space) + 56px + var(--tt-ios-keyboard-overlap));
+    left: 16px;
+}
+
+#tt-ios-more-menu {
+    top: calc(var(--tt-ios-safe-top) + 62px);
+    right: 16px;
+}
+
+#tt-ios-plus-menu > *,
+#tt-ios-more-menu > * {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    color: var(--tt-ios-text);
+    font-size: 17px;
+    background: transparent;
+    border-radius: 10px;
+}
+
+/* Sheets */
+#tt-ios-sheet-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    margin: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.08);
+    border: 0;
+}
+
+html.tt-ios-sheet #tt-ios-sheet-scrim {
+    display: block;
+}
+
+html.tt-ios-phone .drawer-content.closedDrawer {
+    display: none !important;
+}
+
+html.tt-ios-phone .drawer-content:not(.closedDrawer) {
+    position: fixed !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    top: auto !important;
+    z-index: 70 !important;
+    display: block !important;
+    width: auto !important;
+    height: 90% !important;
+    max-height: 90% !important;
+    margin: 0 !important;
+    padding: 0 0 calc(16px + var(--tt-ios-safe-bottom));
+    overflow: auto;
+    color: var(--tt-ios-text);
+    font-family: var(--tt-ios-font-family);
+    background: var(--tt-ios-bg-form) !important;
+    border: 0;
+    border-radius: 28px 28px 0 0;
+    box-shadow: none;
+    transform: none;
+    animation: tt-ios-sheet-in var(--tt-ios-duration) var(--tt-ios-ease);
+}
+
+.tt-ios-sheet-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 6px 12px 8px 20px;
+    background: var(--tt-ios-bg-form);
+}
+
+.tt-ios-grabber {
+    width: 36px;
+    height: 5px;
+    margin: 4px auto 8px;
+    background: rgba(209, 209, 214, 1);
+    border-radius: 3px;
+}
+
+.tt-ios-sheet-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.tt-ios-sheet-title {
+    margin: 4px 0 8px;
+    color: var(--tt-ios-text);
+    font-size: var(--tt-ios-font-title);
+    font-weight: 700;
+    line-height: 41px;
+    letter-spacing: -0.4px;
+}
+
+.tt-ios-close {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+}
+
+.tt-ios-kicker {
+    margin: 16px 28px 6px;
+    color: var(--tt-ios-text-secondary);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+}
+
+.tt-ios-inset {
+    margin: 0 16px 12px;
+    overflow: hidden;
+    background: var(--tt-ios-bg-card);
+    border-radius: 16px;
+}
+
+.tt-ios-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    color: var(--tt-ios-text);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 22px;
+    text-align: left;
+    background: var(--tt-ios-bg-card);
+    border: 0;
+    border-top: 1px solid var(--tt-ios-hairline-soft);
+}
+
+.tt-ios-inset .tt-ios-setting:first-child,
+.tt-ios-inset .tt-ios-segmented + .tt-ios-setting {
+    border-top: 0;
+}
+
+.tt-ios-value {
+    color: var(--tt-ios-text-secondary);
+    font-size: 17px;
+}
+
+.tt-ios-segmented {
+    display: flex;
+    gap: 0;
+    margin: 10px 12px;
+    padding: 2px;
+    background: var(--tt-ios-bg-form);
+    border-radius: 999px;
+}
+
+.tt-ios-segmented button {
+    flex: 1 1 0;
+    min-height: 32px;
+    margin: 0;
+    padding: 6px 10px;
+    color: var(--tt-ios-text);
+    font-size: 15px;
+    font-weight: 500;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+}
+
+.tt-ios-segmented button.is-on {
+    background: var(--tt-ios-bg-card);
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.06);
+}
+
+html.tt-ios-phone .drawer-content input[type="checkbox"] {
+    position: relative;
+    flex: 0 0 auto;
+    width: 51px;
+    height: 31px;
+    min-width: 51px;
+    min-height: 31px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--tt-ios-switch-off);
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 1) 64%, rgba(255, 255, 255, 0) 68%);
+    background-repeat: no-repeat;
+    background-position: 2px 2px;
+    background-size: 27px 27px;
+    border: 0;
+    border-radius: 16px;
+    transition: background-color var(--tt-ios-duration) var(--tt-ios-ease), background-position var(--tt-ios-duration) var(--tt-ios-ease);
+}
+
+html.tt-ios-phone .drawer-content input[type="checkbox"]:checked {
+    background-color: var(--tt-ios-link);
+    background-position: 22px 2px;
+}
+
+html.tt-ios-phone .drawer-content input[type="text"],
+html.tt-ios-phone .drawer-content input[type="search"],
+html.tt-ios-phone .drawer-content input[type="number"],
+html.tt-ios-phone .drawer-content input[type="password"],
+html.tt-ios-phone .drawer-content select,
+html.tt-ios-phone .drawer-content textarea {
+    box-sizing: border-box;
+    min-height: 44px;
+    color: var(--tt-ios-text);
+    font-size: max(16px, var(--mainFontSize));
+    background: var(--tt-ios-bg-card);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: 12px;
+}
+
+html.tt-ios-phone #top-settings-holder .drawer-toggle,
+html.tt-ios-phone #tt-ios-menu,
+html.tt-ios-phone #tt-ios-more,
+html.tt-ios-phone .tt-ios-row,
+html.tt-ios-phone .tt-ios-tab,
+html.tt-ios-phone .tt-ios-close,
+html.tt-ios-phone .tt-ios-setting {
+    min-width: var(--tt-ios-hit-min);
+    min-height: var(--tt-ios-hit-min);
 }
 
 [data-tt-ios-policy-hidden="1"] {
     display: none !important;
 }
 
-/* P1 stub: capsule composer around #send_form. Keep #send_textarea and #send_but. */
-/* P2 stub: one round button in place of the nine drawers. Keep each business id. */
-/* P3 stub: restyle existing panels here. Shell patches stay out of this package. */
+#tt-ios-menu:active,
+#tt-ios-more:active,
+#tt-ios-plus:active,
+.tt-ios-tab:active,
+.tt-ios-row:active,
+.tt-ios-close:active,
+#tt-ios-gear:active,
+#tt-ios-new-chat:active {
+    transform: scale(0.96);
+    transition: transform var(--tt-ios-duration) var(--tt-ios-ease);
+}
+
+#chat {
+    transition: opacity 120ms linear;
+}
+
+@keyframes tt-ios-sheet-in {
+    from {
+        transform: translateY(12%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tt-ios-drawer,
+    html.tt-ios-drawer-open body,
+    #tt-ios-scrim,
+    #chat,
+    html.tt-ios-phone .drawer-content:not(.closedDrawer),
+    html.tt-ios-phone .drawer-content input[type="checkbox"],
+    #tt-ios-menu:active,
+    .tt-ios-row:active {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+html.tt-ios-reduced #tt-ios-drawer,
+html.tt-ios-reduced.tt-ios-drawer-open body,
+html.tt-ios-reduced #tt-ios-scrim,
+html.tt-ios-reduced #chat,
+html.tt-ios-reduced .drawer-content:not(.closedDrawer),
+html.tt-ios-reduced .drawer-content input[type="checkbox"] {
+    transition: none !important;
+    animation: none !important;
+}
