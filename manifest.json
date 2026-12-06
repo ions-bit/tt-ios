@@ -1,0 +1,16 @@
+{
+    "display_name": "tt酒馆儿 iOS 浅色",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "秋",
+    "version": "0.1.0",
+    "auto_update": false,
+    "hooks": {
+        "activate": "onActivate",
+        "enable": "onEnable",
+        "disable": "onDisable"
+    }
+}

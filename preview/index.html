@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>tt酒馆儿 iOS 浅色 · 色板</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        html, body {
+            margin: 0;
+            min-height: 100%;
+        }
+        body {
+            padding: 24px 16px 32px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        p.note {
+            margin: 0 0 20px;
+            color: var(--tt-ios-text-secondary);
+            font-size: 13px;
+        }
+        .swatches {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .swatch {
+            border: 1px solid var(--tt-ios-hairline);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--tt-ios-bg-card);
+        }
+        .swatch i {
+            display: block;
+            height: 48px;
+        }
+        .swatch span {
+            display: block;
+            padding: 8px 10px 10px;
+            font-size: 12px;
+            line-height: 1.35;
+        }
+        #chat {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 8px 0 16px;
+        }
+        #send_form {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid var(--tt-ios-hairline);
+            border-radius: 22px;
+            padding: 2px;
+        }
+        #send_textarea {
+            flex: 1;
+            min-height: 44px;
+            border: 0;
+            resize: none;
+        }
+        #probe {
+            margin-top: 24px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            font-family: ui-monospace, monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>tt酒馆儿 iOS 浅色</h1>
+    <p class="note">色板预览。安装进酒馆后由主题 JSON 与扩展接管，这一页不是客户端。</p>
+    <div class="swatches">
+        <div class="swatch"><i style="background: var(--tt-ios-bg-page)"></i><span>--tt-ios-bg-page<br>#FAFAFA</span></div>
+        <div class="swatch"><i style="background: var(--tt-ios-bg-card)"></i><span>--tt-ios-bg-card<br>#FFFFFF</span></div>
+        <div class="swatch"><i style="background: var(--tt-ios-bubble-bot)"></i><span>--tt-ios-bubble-bot<br>#E9EAEC</span></div>
+        <div class="swatch"><i style="background: var(--tt-ios-bubble-user)"></i><span>--tt-ios-bubble-user<br>#CBE5FE</span></div>
+        <div class="swatch"><i style="background: var(--tt-ios-action-grad)"></i><span>--tt-ios-action-grad<br>#0B62D6 → #3B56E3</span></div>
+        <div class="swatch"><i style="background: var(--tt-ios-status-ok-bg); color: var(--tt-ios-status-ok); display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 600;">进行中</i><span>--tt-ios-status-ok<br>#1A9141 / #CAEAD5</span></div>
+    </div>
+    <div id="top-settings-holder">
+        <div class="drawer">
+            <div class="drawer-toggle"><div class="drawer-icon">≡</div></div>
+        </div>
+    </div>
+    <div id="chat">
+        <div class="mes" is_user="false">
+            <div class="mes_block">
+                <div class="ch_name"><span class="name_text">角色</span></div>
+                <div class="mes_text">助手气泡，近黑字，底 #E9EAEC。</div>
+            </div>
+        </div>
+        <div class="mes" is_user="true">
+            <div class="mes_block">
+                <div class="ch_name"><span class="name_text">你</span></div>
+                <div class="mes_text">用户气泡，近黑字，底 #CBE5FE。</div>
+            </div>
+        </div>
+    </div>
+    <form id="send_form">
+        <div id="leftSendForm"><div id="attach">+</div></div>
+        <textarea id="send_textarea" placeholder="Message"></textarea>
+        <div id="rightSendForm"><div id="send_but">↑</div></div>
+    </form>
+    <pre id="probe"></pre>
+    <script>
+        var send = document.getElementById('send_textarea');
+        var hit = document.querySelector('#leftSendForm > div');
+        var user = document.querySelector('#chat .mes[is_user="true"]');
+        var bot = document.querySelector('#chat .mes[is_user="false"]');
+        var sendStyle = getComputedStyle(send);
+        var hitRect = hit.getBoundingClientRect();
+        var probe = {
+            sendFont: parseFloat(sendStyle.fontSize),
+            hitW: hitRect.width,
+            hitH: hitRect.height,
+            userBg: getComputedStyle(user).backgroundColor,
+            botBg: getComputedStyle(bot).backgroundColor,
+            userColor: getComputedStyle(user).color,
+            pageBg: getComputedStyle(document.body).backgroundColor,
+            fontFamily: getComputedStyle(document.body).fontFamily,
+            chatBlur: getComputedStyle(document.getElementById('chat')).backdropFilter || '',
+        };
+        document.getElementById('probe').textContent = JSON.stringify(probe);
+    </script>
+</body>
+</html>

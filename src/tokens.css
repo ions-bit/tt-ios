@@ -1,0 +1,64 @@
+/* SPDX-License-Identifier: AGPL-3.0-only
+   tt酒馆儿 iOS 浅色 · P0 tokens.
+   Hex values are the approved Version 1 tokens.
+   --tt-ios-text is #010103. The same observation also recorded #000000; this package keeps one near-black.
+   --tt-ios-text-secondary is UIColor.secondaryLabel in light mode: rgba(60, 60, 67, 0.6).
+   --tt-ios-hairline is #E8E9EB, the darker end of the observed range #E8E9EB–#ECECEE.
+   --tt-ios-icon-circle is HIG systemGray6 #F2F2F7. The spec names a light-gray disk and does not sample a hex.
+   --tt-ios-status-ok is the status label. --tt-ios-status-ok-bg is the status fill from the same spec line.
+   --tt-ios-font-body / --tt-ios-font-title: Utopia-style clamps anchored at 320px and 430px.
+   Body 16px→17px. Title 19.2px→20.4px (one 1.2 step). Outside that width the clamp holds the ends.
+*/
+
+:root {
+    color-scheme: light;
+
+    --tt-ios-bg-page: #FAFAFA;
+    --tt-ios-bg-card: #FFFFFF;
+    --tt-ios-bubble-bot: #E9EAEC;
+    --tt-ios-bubble-user: #CBE5FE;
+    --tt-ios-text: #010103;
+    --tt-ios-text-secondary: rgba(60, 60, 67, 0.6);
+    --tt-ios-hairline: #E8E9EB;
+    --tt-ios-action-grad: linear-gradient(90deg, #0B62D6, #3B56E3);
+    --tt-ios-link: #1162BE;
+    --tt-ios-status-ok: #1A9141;
+    --tt-ios-status-ok-bg: #CAEAD5;
+    --tt-ios-icon-circle: #F2F2F7;
+
+    --tt-ios-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans", sans-serif;
+    --tt-ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --tt-ios-duration: 180ms;
+    --tt-ios-radius-bubble: 20px;
+    --tt-ios-hit-min: 44px;
+    --tt-ios-send-font-min: 16px;
+    --tt-ios-font-body: clamp(16px, 13.091px + 0.909vw, 17px);
+    --tt-ios-font-title: clamp(19.2px, 15.709px + 1.091vw, 20.4px);
+
+    --mainFontFamily: var(--tt-ios-font-family);
+    --mainFontSize: calc(var(--fontScale, 1) * var(--tt-ios-font-body));
+
+    --SmartThemeBodyColor: var(--tt-ios-text);
+    --SmartThemeEmColor: var(--tt-ios-text);
+    --SmartThemeUnderlineColor: var(--tt-ios-link);
+    --SmartThemeQuoteColor: var(--tt-ios-link);
+    --SmartThemeBlurTintColor: var(--tt-ios-bg-page);
+    --SmartThemeChatTintColor: var(--tt-ios-bg-page);
+    --SmartThemeUserMesBlurTintColor: var(--tt-ios-bubble-user);
+    --SmartThemeBotMesBlurTintColor: var(--tt-ios-bubble-bot);
+    --SmartThemeBorderColor: var(--tt-ios-hairline);
+    --SmartThemeShadowColor: rgba(0, 0, 0, 0);
+    --SmartThemeBlurStrength: 0px;
+    --blurStrength: 0;
+    --shadowWidth: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --tt-ios-duration: 0ms;
+    }
+}
+
+body.reduced-motion {
+    --tt-ios-duration: 0ms;
+}

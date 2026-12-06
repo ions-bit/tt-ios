@@ -1,0 +1,105 @@
+/* Surfaces for the light chat canvas.
+   Bubble fill, hairline, and type. Capsule composer, centered character rail,
+   round menu, and welcome branding stay in later passes.
+*/
+
+html,
+body {
+    color-scheme: light;
+    background-color: var(--tt-ios-bg-page);
+    color: var(--tt-ios-text);
+    font-family: var(--tt-ios-font-family);
+    font-weight: 400;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: var(--tt-ios-font-family);
+    color: var(--tt-ios-text);
+}
+
+#top-bar,
+#send_form,
+#chat {
+    background-color: var(--tt-ios-bg-page);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.drawer-content,
+#character_popup {
+    background-color: var(--tt-ios-bg-card);
+    border-color: var(--tt-ios-hairline);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+body:not(.documentstyle) #chat .mes {
+    background-color: var(--tt-ios-bubble-bot);
+    color: var(--tt-ios-text);
+    border-radius: var(--tt-ios-radius-bubble);
+    border: 1px solid var(--tt-ios-hairline);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body:not(.documentstyle) #chat .mes[is_user="true"] {
+    background-color: var(--tt-ios-bubble-user);
+    color: var(--tt-ios-text);
+}
+
+body:not(.documentstyle) #chat .mes[is_system="true"],
+body:not(.documentstyle) #chat .mes.smallSysMes {
+    background-color: var(--tt-ios-bg-card);
+    color: var(--tt-ios-text);
+}
+
+#chat .mes .mes_text {
+    color: var(--tt-ios-text);
+    font-weight: 400;
+}
+
+#chat .name_text {
+    font-family: var(--tt-ios-font-family);
+    font-weight: 600;
+    font-size: calc(var(--fontScale, 1) * var(--tt-ios-font-title));
+}
+
+#chat a,
+.drawer-content a {
+    color: var(--tt-ios-link);
+}
+
+#send_textarea {
+    font-family: var(--tt-ios-font-family);
+    font-size: max(var(--tt-ios-send-font-min), var(--mainFontSize));
+    color: var(--tt-ios-text);
+    background-color: transparent;
+}
+
+.drawer-content,
+#send_form,
+#top-bar .drawer-icon {
+    transition-duration: var(--tt-ios-duration);
+    transition-timing-function: var(--tt-ios-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drawer-content,
+    #send_form,
+    #top-bar .drawer-icon {
+        transition: none;
+        animation: none;
+    }
+}
+
+body.reduced-motion .drawer-content,
+body.reduced-motion #send_form,
+body.reduced-motion #top-bar .drawer-icon {
+    transition: none;
+    animation: none;
+}
