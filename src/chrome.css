@@ -1,52 +1,434 @@
-/* P0 chrome floors. Loaded by the extension only.
-   Hit target: Apple HIG 44×44 CSS px.
-   #send_textarea stays at least 16px so iOS does not zoom on focus.
-   ios_policy projection nodes stay hidden. This file does not reveal them.
+/* Phone portrait structure. Loaded by the extension only.
+   The main view is not scaled when the drawer opens.
 */
 
-:root {
-    --topBarBlockSize: max(var(--tt-ios-hit-min), calc(var(--topBarIconSize) + var(--topBarBlockPadding)));
-    --bottomFormBlockSize: max(var(--tt-ios-hit-min), calc(var(--bottomFormIconSize) + var(--bottomFormBlockPadding)));
-}
-
-#top-bar,
-#top-settings-holder,
-#send_form {
-    min-height: var(--tt-ios-hit-min);
-}
-
-#top-settings-holder .drawer-toggle,
-#top-settings-holder .drawer-icon,
-#leftSendForm > div,
-#rightSendForm > div,
-#send_but,
-#send_form .mes_stop,
-#options_button,
-#extensionsMenuButton,
-#chat .mes_button,
-#chat .extraMesButtons > div,
-#chat .swipe_left,
-#chat .swipe_right,
-#chat .swipes-counter {
-    min-width: var(--tt-ios-hit-min);
-    min-height: var(--tt-ios-hit-min);
-    box-sizing: border-box;
-}
-
-#form_sheld.isExecutingCommandsFromChatInput #send_but,
-#form_sheld.isExecutingCommandsFromChatInput #mes_continue {
-    min-width: 0;
-    min-height: 0;
-}
-
-#send_textarea {
-    font-size: max(var(--tt-ios-send-font-min), var(--mainFontSize)) !important;
+#tt-ios-safe-probe {
+    position: absolute;
+    width: 0;
+    height: env(safe-area-inset-bottom, 0px);
+    overflow: hidden;
+    pointer-events: none;
 }
 
 [data-tt-ios-policy-hidden="1"] {
     display: none !important;
 }
 
-/* P1 stub: capsule composer around #send_form. Keep #send_textarea and #send_but. */
-/* P2 stub: one round button in place of the nine drawers. Keep each business id. */
-/* P3 stub: restyle existing panels here. Shell patches stay out of this package. */
+@media (orientation: portrait) and (max-width: 430px) {
+    html {
+        --sheldWidth: 100vw;
+    }
+
+    html:not([data-tt-drawer-bar]) {
+        /* 44px of content, then the 1px hairline. */
+        --topBarBlockSize: calc(45px + env(safe-area-inset-top, 0px));
+        --bottomFormBlockSize: 44px;
+    }
+
+    html:not([data-tt-drawer-bar]) #top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: var(--topBarBlockSize);
+        margin: 0;
+        padding: env(safe-area-inset-top, 0px) 8px 0;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        background-color: var(--tt-ios-bg-page);
+        border: 0;
+        border-bottom: 1px solid var(--tt-ios-hairline);
+        border-radius: 0;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        z-index: 4200;
+    }
+
+    html:not([data-tt-drawer-bar]) #top-settings-holder {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    html:not([data-tt-drawer-bar]) #top-settings-holder > .drawer > .drawer-toggle {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    html:not([data-tt-drawer-bar]) #top-settings-holder .drawer-content {
+        pointer-events: auto;
+    }
+
+    html:not([data-tt-drawer-bar]) #sheld {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: var(--topBarBlockSize);
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        height: calc(100vh - var(--topBarBlockSize));
+        height: calc(100dvh - var(--topBarBlockSize));
+        margin: 0;
+        overflow: hidden;
+        transform: none;
+    }
+
+    html:not([data-tt-drawer-bar]) #sheld > #chat {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+    }
+
+    #tt-ios-menu {
+        -webkit-appearance: none;
+        appearance: none;
+        width: var(--tt-ios-hit-min);
+        height: var(--tt-ios-hit-min);
+        min-width: var(--tt-ios-hit-min);
+        min-height: var(--tt-ios-hit-min);
+        margin: 0;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 50%;
+        background-color: var(--tt-ios-icon-circle);
+        color: var(--tt-ios-text);
+        box-shadow: none;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: opacity var(--tt-ios-duration) var(--tt-ios-ease);
+    }
+
+    #tt-ios-menu:active {
+        opacity: 0.72;
+    }
+
+    #tt-ios-scrim {
+        position: fixed;
+        display: block;
+        left: 0;
+        right: 0;
+        top: var(--topBarBlockSize);
+        bottom: 0;
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background-color: rgba(0, 0, 0, 0.12);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 4000;
+        transition: opacity var(--tt-ios-duration) var(--tt-ios-ease);
+    }
+
+    html.tt-ios-drawer-open #tt-ios-scrim {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #tt-ios-drawer {
+        position: fixed;
+        left: 0;
+        top: var(--topBarBlockSize);
+        bottom: 0;
+        width: min(320px, 86vw);
+        margin: 0;
+        padding: 12px 0 env(safe-area-inset-bottom, 0px);
+        box-sizing: border-box;
+        background-color: var(--tt-ios-bg-page);
+        color: var(--tt-ios-text);
+        border: 0;
+        border-right: 1px solid var(--tt-ios-hairline);
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        overflow: auto;
+        z-index: 4010;
+        transform: translateX(-100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition-property: transform, visibility;
+        transition-duration: var(--tt-ios-duration), 0s;
+        transition-timing-function: var(--tt-ios-ease), linear;
+        transition-delay: 0s, var(--tt-ios-duration);
+    }
+
+    html.tt-ios-drawer-open #tt-ios-drawer {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+        transition-delay: 0s, 0s;
+    }
+
+    html.tt-ios-drawer-open #sheld,
+    html.tt-ios-drawer-open #top-bar,
+    html.tt-ios-drawer-open #chat,
+    html.tt-ios-drawer-open #form_sheld {
+        transform: none;
+    }
+
+    .tt-ios-drawer-heading {
+        margin: 4px 16px 8px;
+        font-family: var(--tt-ios-font-family);
+        font-size: calc(var(--fontScale, 1) * var(--tt-ios-font-title));
+        font-weight: 600;
+        line-height: calc(var(--fontScale, 1) * var(--tt-ios-line-body));
+        color: var(--tt-ios-text);
+    }
+
+    .tt-ios-group,
+    .drawer-content .inline-drawer {
+        background-color: var(--tt-ios-bg-card);
+        border: 1px solid var(--tt-ios-hairline);
+        border-radius: var(--tt-ios-radius-card);
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        overflow: hidden;
+    }
+
+    #tt-ios-drawer .tt-ios-group {
+        margin: 0 16px;
+    }
+
+    .drawer-content .inline-drawer {
+        margin: 8px 16px;
+        padding: 0;
+    }
+
+    .tt-ios-row,
+    .drawer-content .inline-drawer-toggle,
+    .drawer-content .checkbox_label,
+    .drawer-content .range-block,
+    .welcomeRecent .recentChat {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-width: var(--tt-ios-hit-min);
+        min-height: var(--tt-ios-hit-min);
+        margin: 0;
+        padding: 0 16px;
+        box-sizing: border-box;
+        border: 0;
+        background: transparent;
+        color: var(--tt-ios-text);
+        font-family: var(--tt-ios-font-family);
+        font-size: calc(var(--fontScale, 1) * var(--tt-ios-font-title));
+        font-weight: 600;
+        line-height: calc(var(--fontScale, 1) * var(--tt-ios-line-body));
+        text-align: left;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: opacity var(--tt-ios-duration) var(--tt-ios-ease);
+    }
+
+    .tt-ios-row:active,
+    #send_but:active {
+        opacity: 0.72;
+    }
+
+    .tt-ios-group .tt-ios-row + .tt-ios-row,
+    .drawer-content .checkbox_label + .checkbox_label,
+    .drawer-content .range-block {
+        border-top: 1px solid var(--tt-ios-hairline-soft);
+        border-radius: 0;
+    }
+
+    .tt-ios-row-title {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .tt-ios-disk {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+        border-radius: 50%;
+        background-color: var(--tt-ios-icon-circle);
+    }
+
+    .tt-ios-chevron {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 8px;
+        margin-left: auto;
+        border-right: 1.5px solid var(--tt-ios-text-secondary);
+        border-bottom: 1.5px solid var(--tt-ios-text-secondary);
+        transform: rotate(-45deg);
+    }
+
+    .drawer-content .inline-drawer-toggle::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        margin-left: auto;
+        border-right: 1.5px solid var(--tt-ios-text-secondary);
+        border-bottom: 1.5px solid var(--tt-ios-text-secondary);
+        transform: rotate(-45deg);
+    }
+
+    #form_sheld {
+        flex: 0 0 auto;
+        width: 100%;
+        margin: 0;
+        padding: 0 0 var(--tt-ios-composer-pad, env(safe-area-inset-bottom, 0px));
+        background-color: var(--tt-ios-bg-page);
+        box-sizing: border-box;
+    }
+
+    #send_form {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        width: auto;
+        min-height: var(--tt-ios-hit-min);
+        margin: 8px 16px;
+        padding: 0 4px;
+        box-sizing: border-box;
+        background-color: #FFFFFF !important;
+        background-image: none;
+        border: 1px solid var(--tt-ios-hairline);
+        border-radius: 999px;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        overflow: hidden;
+    }
+
+    #send_form #nonQRFormItems {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        width: 100%;
+        min-height: var(--tt-ios-hit-min);
+        column-gap: 0;
+    }
+
+    #send_form #leftSendForm,
+    #send_form #rightSendForm {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        width: auto;
+        height: auto;
+    }
+
+    #send_form #leftSendForm > div,
+    #send_form #rightSendForm > div {
+        min-width: var(--tt-ios-hit-min);
+        min-height: var(--tt-ios-hit-min);
+        box-sizing: border-box;
+    }
+
+    #send_form #send_textarea {
+        flex: 1 1 auto;
+        width: auto;
+        height: var(--tt-ios-hit-min);
+        min-height: var(--tt-ios-hit-min);
+        max-height: 120px;
+        margin: 0;
+        padding: 11px 8px;
+        box-sizing: border-box;
+        border: 0;
+        border-radius: 0;
+        outline: none;
+        resize: none;
+        clip-path: none;
+        background: transparent;
+        box-shadow: none;
+        color: var(--tt-ios-text);
+        font-family: var(--tt-ios-font-family);
+        font-size: max(var(--tt-ios-send-font-min), calc(var(--fontScale, 1) * var(--tt-ios-font-body))) !important;
+        line-height: var(--tt-ios-line-body);
+    }
+
+    #send_form #send_but {
+        width: var(--tt-ios-hit-min);
+        height: var(--tt-ios-hit-min);
+        min-width: var(--tt-ios-hit-min);
+        min-height: var(--tt-ios-hit-min);
+        flex: 0 0 var(--tt-ios-hit-min);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 50%;
+        background-color: #0B62D6;
+        background-image: var(--tt-ios-action-grad);
+        color: #FFFFFF;
+        opacity: 1;
+        box-shadow: none;
+        transition: opacity var(--tt-ios-duration) var(--tt-ios-ease);
+    }
+
+    #form_sheld.isExecutingCommandsFromChatInput #send_but,
+    #form_sheld.isExecutingCommandsFromChatInput #mes_continue {
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .drawer-content.openDrawer {
+        background-color: var(--tt-ios-bg-page);
+        color: var(--tt-ios-text);
+        border: 0;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        font-family: var(--tt-ios-font-family);
+    }
+
+    #tt-ios-menu:focus-visible,
+    .tt-ios-row:focus-visible,
+    #send_but:focus-visible {
+        outline: 2px solid var(--tt-ios-link);
+        outline-offset: 2px;
+    }
+}
+
+@media (orientation: portrait) and (max-width: 430px) and (prefers-reduced-motion: reduce) {
+    #tt-ios-drawer,
+    #tt-ios-scrim,
+    #tt-ios-menu,
+    #send_but,
+    .tt-ios-row {
+        transition: none;
+        animation: none;
+    }
+}
+
+@media (orientation: portrait) and (max-width: 430px) {
+    body.reduced-motion #tt-ios-drawer,
+    body.reduced-motion #tt-ios-scrim,
+    body.reduced-motion #tt-ios-menu,
+    body.reduced-motion #send_but,
+    body.reduced-motion .tt-ios-row {
+        transition: none;
+        animation: none;
+    }
+}
