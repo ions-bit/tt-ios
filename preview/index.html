@@ -1,135 +1,141 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" class="tt-ios-preview" data-tt-ios-force-phone="1">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>tt酒馆儿 iOS 浅色 · 色板</title>
+    <title>林夏</title>
     <link rel="stylesheet" href="../style.css">
-    <style>
-        html, body {
-            margin: 0;
-            min-height: 100%;
-        }
-        body {
-            padding: 24px 16px 32px;
-        }
-        h1 {
-            margin: 0 0 8px;
-            font-size: 22px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-        }
-        p.note {
-            margin: 0 0 20px;
-            color: var(--tt-ios-text-secondary);
-            font-size: 13px;
-        }
-        .swatches {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-        .swatch {
-            border: 1px solid var(--tt-ios-hairline);
-            border-radius: 12px;
-            overflow: hidden;
-            background: var(--tt-ios-bg-card);
-        }
-        .swatch i {
-            display: block;
-            height: 48px;
-        }
-        .swatch span {
-            display: block;
-            padding: 8px 10px 10px;
-            font-size: 12px;
-            line-height: 1.35;
-        }
-        #chat {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding: 8px 0 16px;
-        }
-        #send_form {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            border: 1px solid var(--tt-ios-hairline);
-            border-radius: 22px;
-            padding: 2px;
-        }
-        #send_textarea {
-            flex: 1;
-            min-height: 44px;
-            border: 0;
-            resize: none;
-        }
-        #probe {
-            margin-top: 24px;
-            white-space: pre-wrap;
-            word-break: break-all;
-            font-family: ui-monospace, monospace;
-            font-size: 12px;
-        }
-    </style>
+    <link rel="stylesheet" href="device.css">
 </head>
 <body>
-    <h1>tt酒馆儿 iOS 浅色</h1>
-    <p class="note">色板预览。安装进酒馆后由主题 JSON 与扩展接管，这一页不是客户端。</p>
-    <div class="swatches">
-        <div class="swatch"><i style="background: var(--tt-ios-bg-page)"></i><span>--tt-ios-bg-page<br>#FAFAFA</span></div>
-        <div class="swatch"><i style="background: var(--tt-ios-bg-card)"></i><span>--tt-ios-bg-card<br>#FFFFFF</span></div>
-        <div class="swatch"><i style="background: var(--tt-ios-bubble-bot)"></i><span>--tt-ios-bubble-bot<br>#E9EAEC</span></div>
-        <div class="swatch"><i style="background: var(--tt-ios-bubble-user)"></i><span>--tt-ios-bubble-user<br>#CBE5FE</span></div>
-        <div class="swatch"><i style="background: var(--tt-ios-action-grad)"></i><span>--tt-ios-action-grad<br>#0B62D6 → #3B56E3</span></div>
-        <div class="swatch"><i style="background: var(--tt-ios-status-ok-bg); color: var(--tt-ios-status-ok); display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 600;">进行中</i><span>--tt-ios-status-ok<br>#1A9141 / #CAEAD5</span></div>
-    </div>
-    <div id="top-settings-holder">
-        <div class="drawer">
-            <div class="drawer-toggle"><div class="drawer-icon">≡</div></div>
-        </div>
-    </div>
-    <div id="chat">
-        <div class="mes" is_user="false">
-            <div class="mes_block">
-                <div class="ch_name"><span class="name_text">角色</span></div>
-                <div class="mes_text">助手气泡，近黑字，底 #E9EAEC。</div>
+    <div id="bg1"></div>
+    <div id="top-bar">
+        <div id="top-settings-holder">
+            <div id="ai-config-button" class="drawer">
+                <div class="drawer-toggle drawer-icon" title="AI Response Configuration"></div>
+                <div class="drawer-content closedDrawer"></div>
+            </div>
+            <div id="sys-settings-button" class="drawer">
+                <div class="drawer-toggle drawer-icon" title="API Connections"></div>
+                <div class="drawer-content closedDrawer"></div>
+            </div>
+            <div id="advanced-formatting-button" class="drawer">
+                <div class="drawer-toggle drawer-icon" title="Advanced Formatting"></div>
+                <div class="drawer-content closedDrawer"></div>
+            </div>
+            <div id="WI-SP-button" class="drawer">
+                <div class="drawer-toggle drawer-icon" title="World Info"></div>
+                <div class="drawer-content closedDrawer"></div>
+            </div>
+            <div id="user-settings-button" class="drawer">
+                <div class="drawer-toggle drawer-icon" title="User Settings"></div>
+                <div class="drawer-content closedDrawer">
+                    <p class="tt-ios-kicker">聊天</p>
+                    <div class="tt-ios-inset">
+                        <div class="tt-ios-segmented" role="group" aria-label="聊天显示">
+                            <button type="button" class="is-on">气泡</button>
+                            <button type="button">文档</button>
+                        </div>
+                    </div>
+                    <p class="tt-ios-kicker">回复</p>
+                    <div class="tt-ios-inset">
+                        <label class="tt-ios-setting"><span>流式输出</span><input type="checkbox" checked></label>
+                        <label class="tt-ios-setting"><span>显示时间戳</span><input type="checkbox" checked></label>
+                        <label class="tt-ios-setting"><span>自动滚动</span><input type="checkbox" checked></label>
+                    </div>
+                    <p class="tt-ios-kicker">提示</p>
+                    <div class="tt-ios-inset">
+                        <label class="tt-ios-setting"><span>消息提示音</span><input type="checkbox"></label>
+                        <button type="button" class="tt-ios-setting"><span>界面主题</span><span class="tt-ios-value">浅色 ›</span></button>
+                    </div>
+                </div>
+            </div>
+            <div id="backgrounds-button" class="drawer">
+                <div class="drawer-toggle drawer-icon" title="Backgrounds"></div>
+                <div class="drawer-content closedDrawer"></div>
+            </div>
+            <div id="extensions-settings-button" class="drawer">
+                <div class="drawer-toggle drawer-icon" title="Extensions"></div>
+                <div class="drawer-content closedDrawer"></div>
+            </div>
+            <div id="persona-management-button" class="drawer">
+                <div class="drawer-toggle drawer-icon" title="Personas"></div>
+                <div class="drawer-content closedDrawer"></div>
             </div>
         </div>
-        <div class="mes" is_user="true">
-            <div class="mes_block">
-                <div class="ch_name"><span class="name_text">你</span></div>
-                <div class="mes_text">用户气泡，近黑字，底 #CBE5FE。</div>
+    </div>
+    <div id="rightNavHolder" class="drawer">
+        <div class="drawer-toggle drawer-icon" title="Characters"></div>
+        <div id="right-nav-panel" class="drawer-content closedDrawer">
+            <input id="rm_search_bar" type="search" aria-label="角色搜索">
+            <button type="button" id="option_start_new_chat">新聊天</button>
+        </div>
+    </div>
+    <div id="sheld">
+        <div id="chat">
+            <div class="mes" mesid="0" is_user="false" is_system="false">
+                <div class="mesAvatarWrapper"><div class="avatar"><img src="avatar.svg" alt=""></div></div>
+                <div class="mes_block">
+                    <div class="ch_name"><div class="name_text">林夏</div><div class="timestamp" title="2026-12-06T19:34:00">19:34</div></div>
+                    <div class="mes_text"><p>你到了吗？我在路口的咖啡馆。</p></div>
+                </div>
+            </div>
+            <div class="mes" mesid="1" is_user="true" is_system="false">
+                <div class="mes_block">
+                    <div class="ch_name"><div class="name_text">我</div><div class="timestamp" title="2026-12-06T19:34:00">19:34</div></div>
+                    <div class="mes_text"><p>刚出地铁，还有两条街。</p></div>
+                </div>
+            </div>
+            <div class="mes" mesid="2" is_user="false" is_system="false">
+                <div class="mesAvatarWrapper"><div class="avatar"><img src="avatar.svg" alt=""></div></div>
+                <div class="mes_block">
+                    <div class="ch_name"><div class="name_text">林夏</div><div class="timestamp" title="2026-12-06T19:35:00">19:35</div></div>
+                    <div class="mes_text"><p>那我先点热的。美式还是拿铁？</p></div>
+                </div>
+            </div>
+            <div class="mes" mesid="3" is_user="true" is_system="false">
+                <div class="mes_block">
+                    <div class="ch_name"><div class="name_text">我</div><div class="timestamp" title="2026-12-06T19:41:00">19:41</div></div>
+                    <div class="mes_text"><p>拿铁，少糖。马上到。</p></div>
+                </div>
+            </div>
+            <div class="mes" mesid="4" is_user="false" is_system="false">
+                <div class="mesAvatarWrapper"><div class="avatar"><img src="avatar.svg" alt=""></div></div>
+                <div class="mes_block">
+                    <div class="ch_name"><div class="name_text">林夏</div><div class="timestamp" title="2026-12-06T19:41:00">19:41</div></div>
+                    <div class="mes_text"><p>好，我让店员少放糖。</p></div>
+                </div>
+            </div>
+            <div class="mes" mesid="5" is_user="true" is_system="false">
+                <div class="mes_block">
+                    <div class="ch_name"><div class="name_text">我</div><div class="timestamp" title="2026-12-06T19:42:00">19:42</div></div>
+                    <div class="mes_text"><p>看到门口的绿招牌了。</p></div>
+                </div>
+            </div>
+        </div>
+        <div id="form_sheld">
+            <div id="send_form">
+                <div id="leftSendForm">
+                    <div id="attach_file" title="附件">附件</div>
+                    <div id="option_continue" title="继续">继续</div>
+                </div>
+                <textarea id="send_textarea" rows="1" placeholder="发消息"></textarea>
+                <div id="rightSendForm">
+                    <div id="microphone_button" title="语音输入" aria-label="语音输入"></div>
+                    <div id="send_but" title="发送" role="button"></div>
+                </div>
+            </div>
+            <div id="nonQRFormItems">
+                <div id="options_button" data-tt-ios-more="1" title="附加操作">附加操作</div>
             </div>
         </div>
     </div>
-    <form id="send_form">
-        <div id="leftSendForm"><div id="attach">+</div></div>
-        <textarea id="send_textarea" placeholder="Message"></textarea>
-        <div id="rightSendForm"><div id="send_but">↑</div></div>
-    </form>
-    <pre id="probe"></pre>
-    <script>
-        var send = document.getElementById('send_textarea');
-        var hit = document.querySelector('#leftSendForm > div');
-        var user = document.querySelector('#chat .mes[is_user="true"]');
-        var bot = document.querySelector('#chat .mes[is_user="false"]');
-        var sendStyle = getComputedStyle(send);
-        var hitRect = hit.getBoundingClientRect();
-        var probe = {
-            sendFont: parseFloat(sendStyle.fontSize),
-            hitW: hitRect.width,
-            hitH: hitRect.height,
-            userBg: getComputedStyle(user).backgroundColor,
-            botBg: getComputedStyle(bot).backgroundColor,
-            userColor: getComputedStyle(user).color,
-            pageBg: getComputedStyle(document.body).backgroundColor,
-            fontFamily: getComputedStyle(document.body).fontFamily,
-            chatBlur: getComputedStyle(document.getElementById('chat')).backdropFilter || '',
-        };
-        document.getElementById('probe').textContent = JSON.stringify(probe);
-    </script>
+    <div id="extensions_details" data-tt-ios-policy-hidden="1">第三方扩展</div>
+    <button id="third_party_extension_button" type="button" data-tt-ios-policy-hidden="1">安装扩展</button>
+    <label for="extensions_notify_updates" data-tt-ios-policy-hidden="1">扩展更新</label>
+    <input id="reduced_motion" type="checkbox" hidden>
+    <pre id="probe" hidden></pre>
+    <script src="host-mock.js"></script>
+    <script type="module" src="start.js?v=3"></script>
 </body>
 </html>

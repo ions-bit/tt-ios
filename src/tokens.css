@@ -1,39 +1,38 @@
 /* SPDX-License-Identifier: AGPL-3.0-only
-   tt酒馆儿 iOS 浅色 · P0 tokens.
-   Hex values are the approved Version 1 tokens.
-   --tt-ios-text is #010103. The same observation also recorded #000000; this package keeps one near-black.
-   --tt-ios-text-secondary is UIColor.secondaryLabel in light mode: rgba(60, 60, 67, 0.6).
-   --tt-ios-hairline is #E8E9EB, the darker end of the observed range #E8E9EB–#ECECEE.
-   --tt-ios-icon-circle is HIG systemGray6 #F2F2F7. The spec names a light-gray disk and does not sample a hex.
-   --tt-ios-status-ok is the status label. --tt-ios-status-ok-bg is the status fill from the same spec line.
-   --tt-ios-font-body / --tt-ios-font-title: Utopia-style clamps anchored at 320px and 430px.
-   Body 16px→17px. Title 19.2px→20.4px (one 1.2 step). Outside that width the clamp holds the ends.
+   tt酒馆儿 iOS 浅色 · Version v3 tokens.
+   Color channels are the locked v3 samples. The theme file stores them as rgba().
+   font_scale is intentionally not set here.
 */
 
 :root {
     color-scheme: light;
 
-    --tt-ios-bg-page: #FAFAFA;
-    --tt-ios-bg-card: #FFFFFF;
-    --tt-ios-bubble-bot: #E9EAEC;
-    --tt-ios-bubble-user: #CBE5FE;
-    --tt-ios-text: #010103;
-    --tt-ios-text-secondary: rgba(60, 60, 67, 0.6);
-    --tt-ios-hairline: #E8E9EB;
-    --tt-ios-action-grad: linear-gradient(90deg, #0B62D6, #3B56E3);
-    --tt-ios-link: #1162BE;
-    --tt-ios-status-ok: #1A9141;
-    --tt-ios-status-ok-bg: #CAEAD5;
-    --tt-ios-icon-circle: #F2F2F7;
+    --tt-ios-bg-page: rgba(252, 252, 252, 1);
+    --tt-ios-bg-card: rgba(255, 255, 255, 1);
+    --tt-ios-bg-form: rgba(243, 244, 245, 1);
+    --tt-ios-bg-selected: rgba(238, 239, 240, 1);
+    --tt-ios-bubble-bot: rgba(233, 234, 235, 1);
+    --tt-ios-bubble-user: rgba(191, 218, 251, 1);
+    --tt-ios-text: rgba(17, 17, 17, 1);
+    --tt-ios-text-secondary: rgba(102, 104, 107, 1);
+    --tt-ios-hairline: rgba(231, 231, 232, 1);
+    --tt-ios-hairline-soft: rgba(238, 238, 238, 1);
+    --tt-ios-link: rgba(44, 104, 246, 1);
+    --tt-ios-switch-off: rgba(233, 233, 235, 1);
 
     --tt-ios-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans", sans-serif;
     --tt-ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --tt-ios-ease-drawer: cubic-bezier(0.22, 1.15, 0.36, 1);
     --tt-ios-duration: 180ms;
+    --tt-ios-duration-drawer: 360ms;
     --tt-ios-radius-bubble: 20px;
+    --tt-ios-radius-card: 16px;
     --tt-ios-hit-min: 44px;
     --tt-ios-send-font-min: 16px;
-    --tt-ios-font-body: clamp(16px, 13.091px + 0.909vw, 17px);
-    --tt-ios-font-title: clamp(19.2px, 15.709px + 1.091vw, 20.4px);
+    --tt-ios-font-body: clamp(16px, calc(11.4286px + 1.4286vw), 17px);
+    --tt-ios-font-secondary: calc(var(--fontScale, 1) * 15px);
+    --tt-ios-font-title: 34px;
+    --tt-ios-line-body: calc(var(--fontScale, 1) * 22px);
 
     --mainFontFamily: var(--tt-ios-font-family);
     --mainFontSize: calc(var(--fontScale, 1) * var(--tt-ios-font-body));
@@ -51,14 +50,25 @@
     --SmartThemeBlurStrength: 0px;
     --blurStrength: 0;
     --shadowWidth: 0;
+
+    --tt-ios-safe-top: env(safe-area-inset-top, 0px);
+    --tt-ios-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --tt-ios-drawer-width: 76vw;
+    --tt-ios-drawer-gap: 10px;
+    --tt-ios-peek-right: 8px;
+    --tt-ios-peek-y: 10px;
+    --tt-ios-keyboard-overlap: 0px;
+    --tt-ios-tab-space: 78px;
 }
 
 @media (prefers-reduced-motion: reduce) {
     :root {
         --tt-ios-duration: 0ms;
+        --tt-ios-duration-drawer: 0ms;
     }
 }
 
 body.reduced-motion {
     --tt-ios-duration: 0ms;
+    --tt-ios-duration-drawer: 0ms;
 }

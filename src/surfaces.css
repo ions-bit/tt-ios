@@ -1,6 +1,6 @@
-/* Surfaces for the light chat canvas.
-   Bubble fill, hairline, and type. Capsule composer, centered character rail,
-   round menu, and welcome branding stay in later passes.
+/* SPDX-License-Identifier: AGPL-3.0-only
+   Surfaces owned by the theme: canvas, type, bubbles, hairlines.
+   Structural chrome (drawer, sheets, icon bar) lives in the extension.
 */
 
 html,
@@ -10,6 +10,8 @@ body {
     color: var(--tt-ios-text);
     font-family: var(--tt-ios-font-family);
     font-weight: 400;
+    font-size: var(--mainFontSize);
+    line-height: var(--tt-ios-line-body);
 }
 
 button,
@@ -20,20 +22,16 @@ select {
     color: var(--tt-ios-text);
 }
 
+#bg1,
+#sheld,
 #top-bar,
 #send_form,
-#chat {
+#chat,
+#form_sheld {
     background-color: var(--tt-ios-bg-page);
+    color: var(--tt-ios-text);
     box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-}
-
-.drawer-content,
-#character_popup {
-    background-color: var(--tt-ios-bg-card);
-    border-color: var(--tt-ios-hairline);
-    box-shadow: none;
+    text-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
@@ -42,9 +40,10 @@ body:not(.documentstyle) #chat .mes {
     background-color: var(--tt-ios-bubble-bot);
     color: var(--tt-ios-text);
     border-radius: var(--tt-ios-radius-bubble);
-    border: 1px solid var(--tt-ios-hairline);
+    border: 0;
     box-shadow: none;
     text-shadow: none;
+    font-weight: 400;
 }
 
 body:not(.documentstyle) #chat .mes[is_user="true"] {
@@ -53,53 +52,56 @@ body:not(.documentstyle) #chat .mes[is_user="true"] {
 }
 
 body:not(.documentstyle) #chat .mes[is_system="true"],
-body:not(.documentstyle) #chat .mes.smallSysMes {
-    background-color: var(--tt-ios-bg-card);
+body:not(.documentstyle) #chat .mes.smallSysMes,
+#chat .welcome,
+.welcomePanel {
+    background-color: var(--tt-ios-bg-page);
     color: var(--tt-ios-text);
-}
-
-#chat .mes .mes_text {
-    color: var(--tt-ios-text);
-    font-weight: 400;
-}
-
-#chat .name_text {
     font-family: var(--tt-ios-font-family);
-    font-weight: 600;
-    font-size: calc(var(--fontScale, 1) * var(--tt-ios-font-title));
+}
+
+#chat .mes .mes_text,
+#chat .mes .mes_text p {
+    color: var(--tt-ios-text);
+    font-family: var(--tt-ios-font-family);
+    font-weight: 400;
+    font-size: calc(var(--fontScale, 1) * var(--tt-ios-font-body));
+    line-height: var(--tt-ios-line-body);
+}
+
+#chat .name_text,
+.tt-ios-time,
+.timestamp {
+    font-family: var(--tt-ios-font-family);
+    font-weight: 400;
+    font-size: var(--tt-ios-font-secondary);
+    color: var(--tt-ios-text-secondary);
 }
 
 #chat a,
-.drawer-content a {
+.drawer-content a,
+.tt-ios-link {
     color: var(--tt-ios-link);
 }
 
 #send_textarea {
     font-family: var(--tt-ios-font-family);
     font-size: max(var(--tt-ios-send-font-min), var(--mainFontSize));
+    line-height: 22px;
+    font-weight: 400;
     color: var(--tt-ios-text);
     background-color: transparent;
 }
 
-.drawer-content,
-#send_form,
-#top-bar .drawer-icon {
-    transition-duration: var(--tt-ios-duration);
-    transition-timing-function: var(--tt-ios-ease);
+#send_textarea::placeholder {
+    color: var(--tt-ios-text-secondary);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .drawer-content,
-    #send_form,
-    #top-bar .drawer-icon {
-        transition: none;
-        animation: none;
-    }
-}
-
-body.reduced-motion .drawer-content,
-body.reduced-motion #send_form,
-body.reduced-motion #top-bar .drawer-icon {
-    transition: none;
-    animation: none;
+#chat .mes .mes_text pre,
+#chat .mes .mes_text .mes_img_container,
+#chat .mes .mes_text .attachment_card {
+    background-color: var(--tt-ios-bg-card);
+    border: 1px solid var(--tt-ios-hairline);
+    border-radius: var(--tt-ios-radius-card);
+    box-shadow: none;
 }
